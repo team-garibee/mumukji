@@ -29,8 +29,8 @@ export const color = {
       primitive: 'color-vermilion-50',
     },
     'brand-weak-pressed': {
-      value: '#fca491',
-      primitive: 'color-vermilion-200',
+      value: '#fdcec4',
+      primitive: 'color-vermilion-70',
     },
     'interactive-solid': {
       value: '#3d5cff',
