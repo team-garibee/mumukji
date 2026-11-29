@@ -1,0 +1,71 @@
+// 패널 너비 (padding 포함)
+$dialog-min-width: 328px;
+$dialog-max-width: 448px;
+
+// <dialog>는 화면 전체를 덮는 투명한 틀로 쓰고, 보이는 카드는 .DialogPanel이 담당
+.Dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: var(--spacing-md);
+  border: none;
+  background: none;
+  color: inherit;
+
+  // 닫힌 상태는 브라우저 기본값(display: none)을 유지해야 하므로 열렸을 때만 지정
+  &[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.DialogPanel {
+  display: flex;
+  position: relative;
+  z-index: var(--z-index-dialog);
+  flex-direction: column;
+  width: 100%;
+  min-width: min(#{$dialog-min-width}, 100%);
+  max-width: $dialog-max-width;
+  max-height: 100%;
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-m);
+  background-color: var(--color-bg-layer-container);
+  box-shadow: var(--shadow-s4);
+  gap: var(--spacing-xl);
+}
+
+.DialogHeader {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: var(--spacing-md);
+}
+
+.DialogTitle {
+  margin: 0;
+  color: var(--color-fg-neutral-muted);
+}
+
+.DialogDescription {
+  margin: 0;
+  color: var(--color-fg-neutral-subtle);
+}
+
+// Body 내용이 길어 카드가 화면보다 커지면, Header,Footer는 그대로 두고 Body 안에서만 스크롤
+.DialogBody {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.DialogFooter {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: flex-end;
+  gap: var(--spacing-xs);
+}

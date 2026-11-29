@@ -1,5 +1,6 @@
 'use client';
 
+import clsx from 'clsx';
 import {
   forwardRef,
   useEffect,
@@ -8,6 +9,7 @@ import {
   type ComponentPropsWithoutRef,
   type SyntheticEvent,
 } from 'react';
+import styles from './Dialog.module.scss';
 
 interface DialogOwnProps {
   open: boolean;
@@ -30,7 +32,7 @@ export type DialogFooterProps = ComponentPropsWithoutRef<'div'>;
  * 자체 상태가 없으므로 `open`과 `onClose`로 열림 여부를 제어해 주세요.
  */
 const DialogRoot = forwardRef<HTMLDialogElement, DialogProps>(
-  ({ open, onClose, onCancel, children, ...props }, ref) => {
+  ({ open, onClose, onCancel, className, children, ...props }, ref) => {
     const dialogRef = useRef<HTMLDialogElement>(null);
 
     // <dialog>에는 내부 ref가 붙어 있으므로, 외부 ref도 같은 요소를 가리키도록 전달 (외부의 별도 ref를 넘길 때를 대비)
@@ -84,8 +86,9 @@ const DialogRoot = forwardRef<HTMLDialogElement, DialogProps>(
         ref={dialogRef}
         onCancel={handleCancel}
         onClose={handleNativeClose}
+        className={clsx(styles.Dialog, className)}
         {...props}>
-        {children}
+        <div className={styles.DialogPanel}>{children}</div>
       </dialog>
     );
   },
@@ -95,14 +98,26 @@ DialogRoot.displayName = 'Dialog';
 
 /** `Dialog.Title`과 `Dialog.Description`을 묶는 칸입니다. */
 export const DialogHeader = forwardRef<HTMLDivElement, DialogHeaderProps>(
-  (props, ref) => <div ref={ref} {...props} />,
+  ({ className, ...props }, ref) => (
+    <div
+      ref={ref}
+      className={clsx(styles.DialogHeader, className)}
+      {...props}
+    />
+  ),
 );
 
 DialogHeader.displayName = 'Dialog.Header';
 
 /** dialog의 제목입니다. */
 export const DialogTitle = forwardRef<HTMLHeadingElement, DialogTitleProps>(
-  (props, ref) => <h2 ref={ref} {...props} />,
+  ({ className, ...props }, ref) => (
+    <h2
+      ref={ref}
+      className={clsx(styles.DialogTitle, 'typo-heading-sm', className)}
+      {...props}
+    />
+  ),
 );
 
 DialogTitle.displayName = 'Dialog.Title';
@@ -111,13 +126,21 @@ DialogTitle.displayName = 'Dialog.Title';
 export const DialogDescription = forwardRef<
   HTMLParagraphElement,
   DialogDescriptionProps
->((props, ref) => <p ref={ref} {...props} />);
+>(({ className, ...props }, ref) => (
+  <p
+    ref={ref}
+    className={clsx(styles.DialogDescription, 'typo-body-md', className)}
+    {...props}
+  />
+));
 
 DialogDescription.displayName = 'Dialog.Description';
 
 /** input, 안내 문구 등 본문 내용을 넣는 칸입니다. */
 export const DialogBody = forwardRef<HTMLDivElement, DialogBodyProps>(
-  (props, ref) => <div ref={ref} {...props} />,
+  ({ className, ...props }, ref) => (
+    <div ref={ref} className={clsx(styles.DialogBody, className)} {...props} />
+  ),
 );
 
 DialogBody.displayName = 'Dialog.Body';
@@ -127,7 +150,13 @@ DialogBody.displayName = 'Dialog.Body';
  * 진행 버튼은 가장 오른쪽에 둡니다.
  */
 export const DialogFooter = forwardRef<HTMLDivElement, DialogFooterProps>(
-  (props, ref) => <div ref={ref} {...props} />,
+  ({ className, ...props }, ref) => (
+    <div
+      ref={ref}
+      className={clsx(styles.DialogFooter, className)}
+      {...props}
+    />
+  ),
 );
 
 DialogFooter.displayName = 'Dialog.Footer';
