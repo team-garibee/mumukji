@@ -101,3 +101,7 @@ export type {
   SwitchTone,
 } from '@/components/controls/switch/Switch';
 export { Switch } from '@/components/controls/switch/Switch';
+
+// overlay
+export type { DimmedProps } from '@/components/overlay/dimmed/Dimmed';
+export { Dimmed } from '@/components/overlay/dimmed/Dimmed';
