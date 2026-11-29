@@ -30,7 +30,7 @@
         "type": "color"
       },
       "brand-weak-pressed": {
-        "value": "{color.vermilion.200}",
+        "value": "{color.vermilion.70}",
         "type": "color"
       },
       "interactive-solid": {
@@ -247,7 +247,7 @@
       "type": "number"
     },
     "m": {
-      "value": "{radius.16}",
+      "value": "{spacing.16}",
       "type": "number"
     },
     "l": {
