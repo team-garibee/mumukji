@@ -14,7 +14,7 @@ import {
   type ComponentPropsWithoutRef,
   type SyntheticEvent,
 } from 'react';
-import styles from './Dialog.module.scss';
+import styles from '@/components/overlay/dialog/Dialog.module.scss';
 import { Dimmed } from '@/components/overlay/dimmed/Dimmed';
 import { Box } from '@/components/primitive/box/Box';
 import { Flex } from '@/components/primitive/flex/Flex';
