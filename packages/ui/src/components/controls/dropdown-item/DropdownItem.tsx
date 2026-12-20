@@ -3,6 +3,7 @@ import clsx from 'clsx';
 import { forwardRef, type ComponentPropsWithoutRef } from 'react';
 import { ButtonBase } from '@/components/buttons/base/ButtonBase';
 import styles from '@/components/controls/dropdown-item/DropdownItem.module.scss';
+import { Box } from '@/components/primitive/box/Box';
 import { ListItem } from '@/components/primitive/list/List';
 
 export type DropdownItemProps = ComponentPropsWithoutRef<'button'> & {
@@ -26,11 +27,16 @@ export const DropdownItem = forwardRef<HTMLButtonElement, DropdownItemProps>(
           selected ? 'typo-body-md-strong' : 'typo-body-md',
           className,
         )}>
-        <span className={styles.DropdownItemLabel}>{children}</span>
+        <Box as='span' className={styles.DropdownItemLabel}>
+          {children}
+        </Box>
         {selected && (
-          <span className={styles.DropdownItemCheck} aria-hidden='true'>
+          <Box
+            as='span'
+            className={styles.DropdownItemCheck}
+            aria-hidden='true'>
             <IconCheck size={20} />
-          </span>
+          </Box>
         )}
       </ButtonBase>
     </ListItem>
