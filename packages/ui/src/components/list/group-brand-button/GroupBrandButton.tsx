@@ -1,11 +1,11 @@
 import { IconArrowRight } from '@mumukji/icons';
 import clsx from 'clsx';
 import { forwardRef, type MouseEventHandler, type ReactNode } from 'react';
-import styles from './GroupBrandButton.module.scss';
 import {
   ButtonBase,
   type ButtonBaseProps,
 } from '@/components/buttons/base/ButtonBase';
+import styles from '@/components/list/group-brand-button/GroupBrandButton.module.scss';
 import { Flex } from '@/components/primitive/flex/Flex';
 import { Typography } from '@/components/primitive/typography/Typography';
 
