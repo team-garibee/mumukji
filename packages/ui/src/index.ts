@@ -96,8 +96,14 @@ export type { DropdownItemProps } from '@/components/controls/dropdown-item/Drop
 export { DropdownItem } from '@/components/controls/dropdown-item/DropdownItem';
 export type { CheckboxProps } from '@/components/controls/checkbox/Checkbox';
 export { Checkbox } from '@/components/controls/checkbox/Checkbox';
+export type { ChipProps } from '@/components/controls/chip/Chip';
+export { Chip } from '@/components/controls/chip/Chip';
 export type {
   SwitchProps,
   SwitchTone,
 } from '@/components/controls/switch/Switch';
 export { Switch } from '@/components/controls/switch/Switch';
+
+// overlay
+export type { DimmedProps } from '@/components/overlay/dimmed/Dimmed';
+export { Dimmed } from '@/components/overlay/dimmed/Dimmed';
