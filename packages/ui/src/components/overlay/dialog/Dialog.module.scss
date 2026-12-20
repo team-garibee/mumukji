@@ -1,4 +1,5 @@
 // 패널 너비 (padding 포함)
+// 여백·글자 스타일은 Box·Flex·Typography prop으로 지정하고, 여기에는 그 외 레이아웃·시각 속성만 둠
 $dialog-min-width: 328px;
 $dialog-max-width: 448px;
 
@@ -22,6 +23,11 @@ $dialog-max-width: 448px;
     align-items: center;
     justify-content: center;
   }
+
+  // 배경은 Dimmed가 담당하므로, 브라우저 기본 backdrop과 겹쳐 이중으로 어두워지지 않게 투명 처리
+  &::backdrop {
+    background: transparent;
+  }
 }
 
 .DialogPanel {
@@ -33,7 +39,6 @@ $dialog-max-width: 448px;
   min-width: min(#{$dialog-min-width}, 100%);
   max-width: $dialog-max-width;
   max-height: 100%;
-  padding: var(--spacing-xl);
   border-radius: var(--radius-m);
   background-color: var(--color-bg-layer-container);
   box-shadow: var(--shadow-s4);
@@ -47,16 +52,6 @@ $dialog-max-width: 448px;
   gap: var(--spacing-md);
 }
 
-.DialogTitle {
-  margin: 0;
-  color: var(--color-fg-neutral-muted);
-}
-
-.DialogDescription {
-  margin: 0;
-  color: var(--color-fg-neutral-subtle);
-}
-
 // Body 내용이 길어 카드가 화면보다 커지면, Header,Footer는 그대로 두고 Body 안에서만 스크롤
 .DialogBody {
   min-height: 0;
@@ -64,8 +59,5 @@ $dialog-max-width: 448px;
 }
 
 .DialogFooter {
-  display: flex;
   flex-shrink: 0;
-  justify-content: flex-end;
-  gap: var(--spacing-xs);
 }
