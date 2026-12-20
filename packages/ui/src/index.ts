@@ -105,3 +105,6 @@ export { Switch } from '@/components/controls/switch/Switch';
 // overlay
 export type { DimmedProps } from '@/components/overlay/dimmed/Dimmed';
 export { Dimmed } from '@/components/overlay/dimmed/Dimmed';
+
+// layout
+export { Divider } from '@/components/layout/divider/Divider';
