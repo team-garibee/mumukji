@@ -1,6 +1,7 @@
 export const color = {
   vermilion: {
     '50': '#fee8e3',
+    '70': '#fdcec4',
     '100': '#fcbbac',
     '200': '#fca491',
     '300': '#fb8e75',
