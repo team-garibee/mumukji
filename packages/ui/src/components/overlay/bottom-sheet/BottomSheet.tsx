@@ -1,3 +1,5 @@
+'use client';
+
 import { IconClose } from '@mumukji/icons';
 import clsx from 'clsx';
 import {
