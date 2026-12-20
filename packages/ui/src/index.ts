@@ -103,5 +103,7 @@ export type {
 export { Switch } from '@/components/controls/switch/Switch';
 
 // overlay
+export type { BottomSheetProps } from '@/components/overlay/bottom-sheet/BottomSheet';
+export { BottomSheet } from '@/components/overlay/bottom-sheet/BottomSheet';
 export type { DimmedProps } from '@/components/overlay/dimmed/Dimmed';
 export { Dimmed } from '@/components/overlay/dimmed/Dimmed';
