@@ -119,3 +119,5 @@ export {
   DialogHeader,
   DialogTitle,
 } from '@/components/overlay/dialog/Dialog';
+export type { DimmedProps } from '@/components/overlay/dimmed/Dimmed';
+export { Dimmed } from '@/components/overlay/dimmed/Dimmed';
