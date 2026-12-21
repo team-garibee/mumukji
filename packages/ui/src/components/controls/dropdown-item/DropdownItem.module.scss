@@ -1,3 +1,5 @@
+@use '@/styles/text' as text;
+
 .DropdownItem {
   box-sizing: border-box;
   height: 56px;
@@ -39,10 +41,9 @@
 }
 
 .DropdownItemLabel {
+  @include text.truncate-single-line;
+
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .DropdownItemCheck {
