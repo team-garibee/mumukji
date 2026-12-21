@@ -102,6 +102,10 @@ export type {
 } from '@/components/controls/switch/Switch';
 export { Switch } from '@/components/controls/switch/Switch';
 
+// list
+export type { GroupBrandButtonProps } from '@/components/list/group-brand-button/GroupBrandButton';
+export { GroupBrandButton } from '@/components/list/group-brand-button/GroupBrandButton';
+
 // overlay
 export type { DimmedProps } from '@/components/overlay/dimmed/Dimmed';
 export { Dimmed } from '@/components/overlay/dimmed/Dimmed';
