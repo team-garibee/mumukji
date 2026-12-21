@@ -28,6 +28,7 @@ export const baseConfig = [
     },
 
     settings: {
+      'import/internal-regex': '^@/',
       'import/resolver': {
         typescript: true,
       },
