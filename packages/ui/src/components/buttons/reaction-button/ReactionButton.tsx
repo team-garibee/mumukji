@@ -1,8 +1,8 @@
 import clsx from 'clsx';
 import { forwardRef, type ReactNode } from 'react';
+import { Box } from '@/components/primitive/box/Box';
 import { ButtonBase, type ButtonBaseProps } from '../base/ButtonBase';
 import styles from './ReactionButton.module.scss';
-import { Box } from '@/components/primitive/box/Box';
 
 export type ReactionButtonTone = 'brand';
 

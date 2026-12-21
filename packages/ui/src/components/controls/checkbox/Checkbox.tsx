@@ -5,8 +5,8 @@ import {
   type ComponentPropsWithoutRef,
   type ReactNode,
 } from 'react';
-import styles from './Checkbox.module.scss';
 import { Box } from '@/components/primitive/box/Box';
+import styles from './Checkbox.module.scss';
 
 export type CheckboxProps = Omit<
   ComponentPropsWithoutRef<'input'>,

@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import { forwardRef, type ComponentPropsWithoutRef } from 'react';
-import styles from './Dimmed.module.scss';
 import { Box } from '@/components/primitive/box/Box';
+import styles from './Dimmed.module.scss';
 
 export type DimmedProps = Omit<
   ComponentPropsWithoutRef<'div'>,
