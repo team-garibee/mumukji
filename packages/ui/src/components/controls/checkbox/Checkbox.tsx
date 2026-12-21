@@ -6,6 +6,7 @@ import {
   type ReactNode,
 } from 'react';
 import styles from './Checkbox.module.scss';
+import { Box } from '@/components/primitive/box/Box';
 
 export type CheckboxProps = Omit<
   ComponentPropsWithoutRef<'input'>,
@@ -30,10 +31,12 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
         className,
       )}>
       <input ref={ref} type='checkbox' disabled={disabled} {...props} />
-      <span className={styles.CheckboxControl} aria-hidden='true'>
+      <Box as='span' className={styles.CheckboxControl} aria-hidden='true'>
         <IconCheck size={16} />
-      </span>
-      <span className='typo-label-md'>{children}</span>
+      </Box>
+      <Box as='span' className='typo-label-md'>
+        {children}
+      </Box>
     </label>
   ),
 );
