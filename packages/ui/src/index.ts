@@ -103,6 +103,22 @@ export type {
 export { Switch } from '@/components/controls/switch/Switch';
 
 // overlay
+export type {
+  DialogBodyProps,
+  DialogDescriptionProps,
+  DialogFooterProps,
+  DialogHeaderProps,
+  DialogProps,
+  DialogTitleProps,
+} from '@/components/overlay/dialog/Dialog';
+export {
+  Dialog,
+  DialogBody,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/overlay/dialog/Dialog';
 export type { DimmedProps } from '@/components/overlay/dimmed/Dimmed';
 export { Dimmed } from '@/components/overlay/dimmed/Dimmed';
 
