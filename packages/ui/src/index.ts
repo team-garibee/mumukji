@@ -121,6 +121,12 @@ export {
 } from '@/components/overlay/dialog/Dialog';
 export type { DimmedProps } from '@/components/overlay/dimmed/Dimmed';
 export { Dimmed } from '@/components/overlay/dimmed/Dimmed';
+export type {
+  TooltipArrowPlacement,
+  TooltipProps,
+  TooltipTone,
+} from '@/components/overlay/tooltip/Tooltip';
+export { Tooltip } from '@/components/overlay/tooltip/Tooltip';
 
 // layout
 export { Divider } from '@/components/layout/divider/Divider';
