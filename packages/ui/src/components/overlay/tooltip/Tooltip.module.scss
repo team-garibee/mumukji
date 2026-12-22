@@ -19,10 +19,6 @@ $tooltip-arrow-overlap-spread: $tooltip-arrow-overlap * $tooltip-arrow-spread;
 $tooltip-arrow-box-length: $tooltip-arrow-length + $tooltip-arrow-overlap;
 $tooltip-arrow-box-width: $tooltip-arrow-width + $tooltip-arrow-overlap-spread;
 
-// 닫기 버튼: IconButton xs 크기와 그 안의 아이콘 크기
-$tooltip-close-button-size: 24px;
-$tooltip-close-icon-size: 16px;
-
 // 말풍선 최대 크기 (padding 포함)
 $tooltip-max-width: 280px;
 
@@ -33,13 +29,9 @@ $tooltip-max-width: 280px;
 $tooltip-max-lines: 8;
 
 .Tooltip {
-  display: inline-flex;
   position: relative;
-  align-items: flex-start;
-  gap: var(--spacing-sm);
   width: fit-content;
   max-width: $tooltip-max-width;
-  padding: var(--spacing-xs) var(--spacing-sm);
   border-radius: var(--radius-s);
   background-color: var(--tooltip-bg-color);
   color: var(--tooltip-fg-color);
@@ -48,12 +40,6 @@ $tooltip-max-lines: 8;
   // shadow/s4와 같은 값. drop-shadow()는 그림자를 하나씩만 받아서 2겹 토큰을 그대로 쓸 수 없음
   filter: drop-shadow(0 12px 40px var(--color-alpha-black-10))
     drop-shadow(0 0 6px var(--color-alpha-black-10));
-
-  &::before {
-    content: '';
-    position: absolute;
-    background-color: var(--tooltip-bg-color);
-  }
 
   &-interactive {
     --tooltip-bg-color: var(--color-bg-informative-solid);
@@ -71,34 +57,18 @@ $tooltip-max-lines: 8;
     --tooltip-fg-color: var(--color-fg-neutral-muted);
   }
 
-  // 좌우 꼬리: 말풍선이 세로로 길어져도 첫 줄 텍스트 높이에 고정
-  &-arrow-left::before,
-  &-arrow-right::before {
-    // 겹침만큼 넓어진 밑변 기준으로 계산해도 꼬리 중심은 첫 줄 가운데에 유지됨
-    top: calc(var(--spacing-xs) + (1lh - $tooltip-arrow-box-width) / 2);
-    width: $tooltip-arrow-box-length;
-    height: $tooltip-arrow-box-width;
-  }
-
-  &-arrow-left::before {
-    right: calc(100% - $tooltip-arrow-overlap);
-    clip-path: polygon(0 50%, 100% 0, 100% 100%);
-  }
-
-  &-arrow-right::before {
-    left: calc(100% - $tooltip-arrow-overlap);
-    clip-path: polygon(0 0, 100% 50%, 0 100%);
-  }
-
-  // 상하 꼬리
+  // 상하 꼬리: 말풍선 루트에 그림
   &-arrow-top-left::before,
   &-arrow-top-center::before,
   &-arrow-top-right::before,
   &-arrow-bottom-left::before,
   &-arrow-bottom-center::before,
   &-arrow-bottom-right::before {
+    content: '';
+    position: absolute;
     width: $tooltip-arrow-box-width;
     height: $tooltip-arrow-box-length;
+    background-color: var(--tooltip-bg-color);
   }
 
   &-arrow-top-left::before,
@@ -130,6 +100,32 @@ $tooltip-max-lines: 8;
   &-arrow-bottom-right::before {
     right: $tooltip-arrow-inset - $tooltip-arrow-overlap;
   }
+
+  // 좌우 꼬리: 본문 첫 줄에 붙여 그림
+  // top을 비워 두면 absolute 요소가 원래 자리(본문 첫 줄 위쪽)에 놓이므로,
+  // 본문이 가운데 정렬로 내려가면 꼬리도 함께 내려가고, 여러 줄이 되어도 첫 줄 옆에 고정됨
+  // 가로 위치는 가장 가까운 position 조상인 말풍선 루트 기준
+  &-arrow-left .TooltipContent::before,
+  &-arrow-right .TooltipContent::before {
+    content: '';
+    position: absolute;
+    width: $tooltip-arrow-box-length;
+    height: $tooltip-arrow-box-width;
+
+    // 첫 줄 높이 안에서 세로 가운데
+    margin-top: calc((1lh - $tooltip-arrow-box-width) / 2);
+    background-color: var(--tooltip-bg-color);
+  }
+
+  &-arrow-left .TooltipContent::before {
+    right: calc(100% - $tooltip-arrow-overlap);
+    clip-path: polygon(0 50%, 100% 0, 100% 100%);
+  }
+
+  &-arrow-right .TooltipContent::before {
+    left: calc(100% - $tooltip-arrow-overlap);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
 }
 
 .TooltipContent {
@@ -146,16 +142,8 @@ $tooltip-max-lines: 8;
   line-clamp: $tooltip-max-lines;
 }
 
-// 첫 줄 높이만큼의 칸 안에서 가운데 정렬해, 여러 줄이어도 닫기 버튼이 첫 줄에 고정되게 함
-.TooltipCloseSlot {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  height: 1lh;
-}
-
-// IconButton xs(24px) 안의 아이콘(16px)만 레이아웃을 차지하도록 남는 여백을 상쇄
-// 누를 수 있는 영역과 hover 배경은 24px 그대로 유지됨
+// 본문이 여러 줄이어도 위쪽 padding에 고정해 첫 줄 옆에 둠
 .TooltipClose {
-  margin: math.div($tooltip-close-button-size - $tooltip-close-icon-size, -2);
+  flex-shrink: 0;
+  align-self: flex-start;
 }

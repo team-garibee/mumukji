@@ -5,8 +5,10 @@ import {
   type ComponentPropsWithoutRef,
   type ReactNode,
 } from 'react';
-import { IconButton } from '../../buttons/icon-button/IconButton';
-import styles from './Tooltip.module.scss';
+import { IconButton } from '@/components/buttons/icon-button/IconButton';
+import styles from '@/components/overlay/tooltip/Tooltip.module.scss';
+import { Flex } from '@/components/primitive/flex/Flex';
+import { Typography } from '@/components/primitive/typography/Typography';
 
 export type TooltipTone = 'interactive' | 'neutral';
 
@@ -54,32 +56,39 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(
     },
     ref,
   ) => (
-    <div
+    <Flex
       ref={ref}
       // tooltip 역할 안에는 조작 요소를 둘 수 없어 닫기 버튼이 없을 때만 지정
       role={onClose ? undefined : 'tooltip'}
+      align='center'
+      gap={onClose ? 'xs' : 'sm'}
+      pl='sm'
+      pr={onClose ? 'xs' : 'sm'}
+      py='xs'
       className={clsx(
         styles.Tooltip,
-        'typo-caption-md',
         styles[`Tooltip-${tone}`],
         styles[`Tooltip-arrow-${arrowPlacement}`],
         className,
       )}
       {...props}>
-      <span className={styles.TooltipContent}>{children}</span>
+      <Typography
+        as='span'
+        variant='caption-md'
+        className={styles.TooltipContent}>
+        {children}
+      </Typography>
       {onClose && (
-        <span className={styles.TooltipCloseSlot}>
-          <IconButton
-            className={styles.TooltipClose}
-            icon={<IconClose />}
-            size='xs'
-            emphasis='subtle'
-            aria-label='닫기'
-            onClick={onClose}
-          />
-        </span>
+        <IconButton
+          className={styles.TooltipClose}
+          icon={<IconClose />}
+          size='xs'
+          emphasis='subtle'
+          aria-label='닫기'
+          onClick={onClose}
+        />
       )}
-    </div>
+    </Flex>
   ),
 );
 
