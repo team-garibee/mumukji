@@ -107,6 +107,8 @@ export type { GroupBrandButtonProps } from '@/components/list/group-brand-button
 export { GroupBrandButton } from '@/components/list/group-brand-button/GroupBrandButton';
 
 // overlay
+export type { BottomSheetProps } from '@/components/overlay/bottom-sheet/BottomSheet';
+export { BottomSheet } from '@/components/overlay/bottom-sheet/BottomSheet';
 export type {
   DialogBodyProps,
   DialogDescriptionProps,

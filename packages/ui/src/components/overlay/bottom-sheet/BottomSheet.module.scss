@@ -1,0 +1,72 @@
+.BottomSheet {
+  display: flex;
+  position: fixed;
+  z-index: var(--z-index-dialog);
+  box-sizing: border-box;
+  flex-direction: column;
+  max-block-size: 90dvh;
+  padding: var(--spacing-xl);
+  padding-block-end: max(var(--spacing-xl), env(safe-area-inset-bottom));
+  border-radius: var(--radius-m) var(--radius-m) 0 0;
+  background-color: var(--color-bg-layer-container);
+  box-shadow: var(--shadow-s4);
+  color: var(--color-fg-neutral);
+  inset-inline: 0;
+  inset-block-end: 0;
+
+  &Handle {
+    position: relative;
+    flex: none;
+    align-self: center;
+    block-size: 6px;
+    inline-size: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-full);
+    background-color: var(--color-stroke-neutral-subtle);
+    cursor: ns-resize;
+    touch-action: none;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block: calc(-1 * var(--spacing-xs));
+      inset-inline: 0;
+    }
+
+    &:active {
+      cursor: grabbing;
+    }
+  }
+
+  &Header {
+    box-sizing: border-box;
+    flex: none;
+    min-block-size: 44px;
+    padding-block-end: var(--spacing-md);
+  }
+
+  &Content {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+
+    &:hover,
+    &:focus-within {
+      scrollbar-color: var(--color-stroke-neutral-weak) transparent;
+    }
+  }
+
+  &Body {
+    min-block-size: 112px;
+  }
+
+  &Footer {
+    display: grid;
+    flex: none;
+    padding-block-start: var(--spacing-md);
+  }
+}
