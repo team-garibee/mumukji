@@ -106,6 +106,10 @@ export { Switch } from '@/components/controls/switch/Switch';
 export type { GroupBrandButtonProps } from '@/components/list/group-brand-button/GroupBrandButton';
 export { GroupBrandButton } from '@/components/list/group-brand-button/GroupBrandButton';
 
+// navigation
+export type { PageIndicatorProps } from '@/components/navigation/page-indicator/PageIndicator';
+export { PageIndicator } from '@/components/navigation/page-indicator/PageIndicator';
+
 // overlay
 export type {
   DialogBodyProps,

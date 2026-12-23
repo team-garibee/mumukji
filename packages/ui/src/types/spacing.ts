@@ -1,5 +1,6 @@
 export const SPACING_TOKENS = [
   'null',
+  '3xs',
   '2xs',
   'xs',
   'sm',
