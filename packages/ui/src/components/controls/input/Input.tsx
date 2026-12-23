@@ -16,7 +16,7 @@ import styles from './Input.module.scss';
 
 export type InputVariant = 'outline' | 'underline';
 
-interface InputOwnProps extends Omit<
+export interface InputProps extends Omit<
   ComponentPropsWithoutRef<'input'>,
   'value' | 'defaultValue'
 > {
@@ -31,13 +31,13 @@ interface InputOwnProps extends Omit<
    */
   error?: boolean;
   errorMessage?: ReactNode;
+  /** 최대 글자 수. 전달한 경우에만 입력을 제한하고 글자 수 카운터를 표출합니다. */
+  maxLength?: number;
   /** X(clear) 버튼 aria-label. 기본값: '입력값 지우기' */
   clearButtonLabel?: string;
   /** X(clear) 버튼 클릭 시 호출됩니다. 전달한 경우에만 버튼이 표출되며, 값 초기화는 부모가 처리합니다. */
   onClear?: () => void;
 }
-
-export type InputProps = InputOwnProps;
 
 /**
  * 텍스트 입력 칸 단독 컴포넌트입니다. dropdown variant는 없으며,
@@ -50,7 +50,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       variant = 'outline',
       error = false,
       value,
-      maxLength = 20,
+      maxLength,
       disabled = false,
       readOnly = false,
       errorMessage,
@@ -85,13 +85,12 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     };
 
     return (
-      <div className={styles.InputRoot}>
+      <div className={clsx(styles.InputRoot, className)}>
         <div
           className={clsx(
             styles.Input,
             styles[`Input-${variant}`],
             error && styles['Input-error'],
-            className,
           )}
           data-variant={variant}>
           <input
@@ -124,13 +123,15 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             />
           )}
 
-          <Typography
-            as='span'
-            variant='label-sm'
-            color={disabled ? 'fg-disabled' : 'fg-placeholder'}
-            className={styles.InputCounter}>
-            {currentLength}/{maxLength}
-          </Typography>
+          {maxLength !== undefined && (
+            <Typography
+              as='span'
+              variant='label-sm'
+              color={disabled ? 'fg-disabled' : 'fg-placeholder'}
+              className={styles.InputCounter}>
+              {currentLength}/{maxLength}
+            </Typography>
+          )}
         </div>
 
         {error && errorMessage && (

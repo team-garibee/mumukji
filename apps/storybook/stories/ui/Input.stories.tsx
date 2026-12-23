@@ -1,6 +1,7 @@
 import { Input, type InputProps, type InputVariant } from '@mumukji/ui';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
+import { userEvent, within } from 'storybook/test';
 
 /** 부모가 value를 관리하는 사용 예시입니다. */
 const ControlledInput = ({ value: initialValue, ...props }: InputProps) => {
@@ -56,7 +57,28 @@ type Story = StoryObj<typeof Input>;
 
 export const Default: Story = {};
 
+export const Underline: Story = {
+  args: {
+    variant: 'underline',
+  },
+};
+
+export const Focused: Story = {
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('textbox'));
+  },
+};
+
 export const Typing: Story = {
+  play: async ({ canvasElement }) => {
+    await userEvent.type(
+      within(canvasElement).getByRole('textbox'),
+      'Input text',
+    );
+  },
+};
+
+export const Completed: Story = {
   args: {
     value: 'Input text',
   },
@@ -66,7 +88,7 @@ export const Error: Story = {
   args: {
     error: true,
     value: 'Input text',
-    errorMessage: 'help massage',
+    errorMessage: 'help message',
   },
 };
 
@@ -93,7 +115,7 @@ const cases: {
   disabled?: boolean;
 }[] = [
   { label: 'default', value: '' },
-  { label: 'typing', value: 'Input text' },
+  { label: 'completed', value: 'Input text' },
   { label: 'error', value: 'Input text', error: true },
   { label: 'disabled', value: 'Input text', disabled: true },
 ];
@@ -120,7 +142,7 @@ export const VariantStateMatrix: Story = {
                 value={value}
                 error={error}
                 disabled={disabled}
-                errorMessage={error ? 'help massage' : undefined}
+                errorMessage={error ? 'help message' : undefined}
               />
             </div>
           ))}

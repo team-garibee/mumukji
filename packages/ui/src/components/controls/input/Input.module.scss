@@ -61,6 +61,10 @@
     color: var(--color-fg-placeholder);
   }
 
+  &:disabled {
+    cursor: inherit;
+  }
+
   &:disabled::placeholder {
     color: var(--color-fg-disabled);
   }
