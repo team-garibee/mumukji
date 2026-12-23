@@ -67,6 +67,31 @@ const SelectionExample = () => {
 };
 
 export const Usage: Story = {
-  parameters: { controls: { disable: true } },
+  parameters: {
+    controls: { disable: true },
+    docs: {
+      source: {
+        code: `import { DropdownItem, List } from '@mumukji/ui';
+import { useState } from 'react';
+
+function SelectionExample() {
+  const [selected, setSelected] = useState('추천순');
+
+  return (
+    <List aria-label='정렬 기준'>
+      {['추천순', '최신순', '인기순'].map((label) => (
+        <DropdownItem
+          key={label}
+          selected={selected === label}
+          onClick={() => setSelected(label)}>
+          {label}
+        </DropdownItem>
+      ))}
+    </List>
+  );
+}`,
+      },
+    },
+  },
   render: () => <SelectionExample />,
 };
