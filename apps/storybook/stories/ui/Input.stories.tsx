@@ -1,5 +1,20 @@
 import { Input, type InputProps, type InputVariant } from '@mumukji/ui';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
+
+/** 부모가 value를 관리하는 사용 예시입니다. */
+const ControlledInput = ({ value: initialValue, ...props }: InputProps) => {
+  const [value, setValue] = useState(initialValue);
+
+  return (
+    <Input
+      {...props}
+      value={value}
+      onChange={(event) => setValue(event.target.value)}
+      onClear={() => setValue('')}
+    />
+  );
+};
 
 const meta: Meta<typeof Input> = {
   title: 'UI/03. Controls/Input',
@@ -9,17 +24,20 @@ const meta: Meta<typeof Input> = {
     docs: {
       description: {
         component:
-          '텍스트 입력 칸 단독 컴포넌트입니다. dropdown variant는 없으며, 드롭다운 선택은 chip이 담당합니다. field에서 재사용됩니다. default/focused/typing/disabled는 CSS(:focus-within, :disabled)로 처리되며, error만 prop으로 직접 제어합니다.',
+          '텍스트 입력 칸 단독 컴포넌트입니다. dropdown variant는 없으며, 드롭다운 선택은 chip이 담당합니다. field에서 재사용됩니다. default/focused/typing/disabled는 CSS(:focus-within, :disabled)로 처리되며, error만 prop으로 직접 제어합니다. 입력값은 내부 state 없이 부모가 value/onChange/onClear로 관리하며, onClear를 전달한 경우에만 clear 버튼이 표출됩니다.',
       },
     },
   },
+  render: (args) => <ControlledInput {...args} />,
   args: {
+    value: '',
     variant: 'outline',
     placeholder: 'placeholder',
     'aria-label': '입력',
     maxLength: 20,
   },
   argTypes: {
+    value: { control: false },
     variant: {
       control: 'inline-radio',
       options: ['outline', 'underline'],
@@ -40,14 +58,14 @@ export const Default: Story = {};
 
 export const Typing: Story = {
   args: {
-    defaultValue: 'Input text',
+    value: 'Input text',
   },
 };
 
 export const Error: Story = {
   args: {
     error: true,
-    defaultValue: 'Input text',
+    value: 'Input text',
     errorMessage: 'help massage',
   },
 };
@@ -55,14 +73,14 @@ export const Error: Story = {
 export const Disabled: Story = {
   args: {
     disabled: true,
-    defaultValue: 'Input text',
+    value: 'Input text',
   },
 };
 
 export const ReadOnly: Story = {
   args: {
     readOnly: true,
-    defaultValue: '수정하면 안 되는 값',
+    value: '수정하면 안 되는 값',
   },
 };
 
@@ -70,14 +88,14 @@ export const ReadOnly: Story = {
 const variants: InputVariant[] = ['outline', 'underline'];
 const cases: {
   label: string;
-  defaultValue?: string;
+  value: string;
   error?: boolean;
   disabled?: boolean;
 }[] = [
-  { label: 'default' },
-  { label: 'typing', defaultValue: 'Input text' },
-  { label: 'error', defaultValue: 'Input text', error: true },
-  { label: 'disabled', defaultValue: 'Input text', disabled: true },
+  { label: 'default', value: '' },
+  { label: 'typing', value: 'Input text' },
+  { label: 'error', value: 'Input text', error: true },
+  { label: 'disabled', value: 'Input text', disabled: true },
 ];
 
 export const VariantStateMatrix: Story = {
@@ -94,12 +112,12 @@ export const VariantStateMatrix: Story = {
             width: 280,
           }}>
           <strong>{variant}</strong>
-          {cases.map(({ label, defaultValue, error, disabled }) => (
+          {cases.map(({ label, value, error, disabled }) => (
             <div key={label}>
-              <Input
+              <ControlledInput
                 {...args}
                 variant={variant}
-                defaultValue={defaultValue}
+                value={value}
                 error={error}
                 disabled={disabled}
                 errorMessage={error ? 'help massage' : undefined}
