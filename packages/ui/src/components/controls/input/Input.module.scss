@@ -2,14 +2,16 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  gap: var(--spacing-2xs);
+  gap: var(--spacing-xs);
 }
 
 .Input {
   display: flex;
+  box-sizing: border-box;
   align-items: center;
   width: 100%;
-  padding: var(--spacing-sm) var(--spacing-md);
+  height: 48px;
+  padding: 0 var(--spacing-md);
   transition:
     border-color 100ms ease-out,
     background-color 100ms ease-out;
@@ -18,9 +20,9 @@
   border-radius: var(--radius-s);
   background-color: var(--input-background-color, transparent);
   color: var(--color-fg-neutral);
-  gap: var(--spacing-xs);
 
   &-underline {
+    padding: 0 var(--spacing-xs);
     border-width: 0 0 var(--border-width-regular) 0;
     border-radius: 0;
     border-color: transparent transparent
@@ -31,7 +33,9 @@
     --input-border-color: var(--color-stroke-interactive-solid);
   }
 
-  &-error {
+  // 에러 테두리는 포커스 테두리보다 우선한다.
+  &-error,
+  &-error:focus-within {
     --input-border-color: var(--color-stroke-negative-solid);
   }
 
@@ -47,6 +51,7 @@
 .InputField {
   flex: 1 1 auto;
   min-width: 0;
+  padding: 0;
   border: 0;
   background-color: transparent;
   color: inherit;
@@ -71,9 +76,13 @@
 
 .InputCounter {
   flex: 0 0 auto;
+
+  // 글자 수가 늘어나도 clear 버튼 위치가 바뀌지 않도록 너비를 확보한다.
+  min-width: 40px;
+  text-align: right;
 }
 
 .InputErrorMessage {
   margin: 0;
-  padding-left: var(--spacing-md);
+  padding-left: var(--spacing-xs);
 }
