@@ -1,0 +1,44 @@
+@use '@/styles/text';
+
+.GroupBrandButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 448px;
+  height: 68px;
+  padding: var(--spacing-sm) var(--spacing-md) var(--spacing-sm)
+    var(--spacing-lg);
+  border: var(--border-width-regular) solid var(--color-stroke-brand-weak);
+  border-radius: var(--radius-l);
+  background-color: var(--color-bg-brand-weak);
+  color: var(--color-fg-neutral-subtle);
+  gap: var(--spacing-sm);
+
+  &:active {
+    background-color: var(--color-bg-brand-weak-pressed);
+  }
+
+  .Content,
+  .Trailing {
+    min-width: 0;
+  }
+
+  .Content {
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .TruncatedText {
+    @include text.truncate-single-line;
+  }
+
+  .Trailing {
+    flex: 0 0 auto;
+    max-width: 50%;
+
+    svg {
+      flex-shrink: 0;
+    }
+  }
+}

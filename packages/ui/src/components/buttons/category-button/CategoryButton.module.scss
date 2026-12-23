@@ -1,3 +1,5 @@
+@use '@/styles/text';
+
 .CategoryButton {
   display: inline-flex;
   flex-direction: column;
@@ -68,10 +70,9 @@
 }
 
 .CategoryButtonDescription {
+  @include text.truncate-single-line;
+
   min-width: 0;
   max-width: 100%;
-  overflow: hidden;
   color: var(--color-fg-neutral-subtle);
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
