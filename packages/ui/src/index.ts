@@ -103,6 +103,35 @@ export type {
 } from '@/components/controls/switch/Switch';
 export { Switch } from '@/components/controls/switch/Switch';
 
+// list
+export type { GroupBrandButtonProps } from '@/components/list/group-brand-button/GroupBrandButton';
+export { GroupBrandButton } from '@/components/list/group-brand-button/GroupBrandButton';
+
 // overlay
+export type {
+  DialogBodyProps,
+  DialogDescriptionProps,
+  DialogFooterProps,
+  DialogHeaderProps,
+  DialogProps,
+  DialogTitleProps,
+} from '@/components/overlay/dialog/Dialog';
+export {
+  Dialog,
+  DialogBody,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/overlay/dialog/Dialog';
 export type { DimmedProps } from '@/components/overlay/dimmed/Dimmed';
 export { Dimmed } from '@/components/overlay/dimmed/Dimmed';
+export type {
+  TooltipArrowPlacement,
+  TooltipProps,
+  TooltipTone,
+} from '@/components/overlay/tooltip/Tooltip';
+export { Tooltip } from '@/components/overlay/tooltip/Tooltip';
+
+// layout
+export { Divider } from '@/components/layout/divider/Divider';
