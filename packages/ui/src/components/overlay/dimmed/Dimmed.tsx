@@ -1,5 +1,6 @@
 import clsx from 'clsx';
 import { forwardRef, type ComponentPropsWithoutRef } from 'react';
+import { Box } from '@/components/primitive/box/Box';
 import styles from './Dimmed.module.scss';
 
 export type DimmedProps = Omit<
@@ -10,8 +11,9 @@ export type DimmedProps = Omit<
 /** 모달과 바텀시트에 사용하는 반투명 검정 배경 */
 export const Dimmed = forwardRef<HTMLDivElement, DimmedProps>(
   ({ className, ...props }, ref) => (
-    <div
+    <Box
       {...props}
+      as='div'
       ref={ref}
       className={clsx(styles.Dimmed, className)}
       aria-hidden='true'

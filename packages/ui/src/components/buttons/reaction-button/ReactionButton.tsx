@@ -1,5 +1,6 @@
 import clsx from 'clsx';
 import { forwardRef, type ReactNode } from 'react';
+import { Box } from '@/components/primitive/box/Box';
 import { ButtonBase, type ButtonBaseProps } from '../base/ButtonBase';
 import styles from './ReactionButton.module.scss';
 
@@ -38,9 +39,9 @@ export const ReactionButton = forwardRef<
       )}
       onClick={onClick}
       {...props}>
-      <span className={styles.ReactionButtonIcon} aria-hidden='true'>
+      <Box as='span' className={styles.ReactionButtonIcon} aria-hidden='true'>
         {icon}
-      </span>
+      </Box>
     </ButtonBase>
   ),
 );

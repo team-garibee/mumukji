@@ -8,6 +8,7 @@ import {
 } from 'react';
 import { ButtonBase } from '@/components/buttons/base/ButtonBase';
 import styles from '@/components/controls/chip/Chip.module.scss';
+import { Box } from '@/components/primitive/box/Box';
 
 interface ChipCommonProps {
   children: ReactNode;
@@ -49,12 +50,13 @@ export const Chip = forwardRef<HTMLButtonElement | HTMLSpanElement, ChipProps>(
     const { children, className, dropdown: _dropdown, ...spanProps } = props;
 
     return (
-      <span
+      <Box
         {...spanProps}
+        as='span'
         ref={ref as Ref<HTMLSpanElement>}
         className={clsx(styles.Chip, 'typo-label-md', className)}>
         {children}
-      </span>
+      </Box>
     );
   },
 );
