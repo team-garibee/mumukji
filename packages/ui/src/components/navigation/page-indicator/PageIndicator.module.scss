@@ -1,0 +1,12 @@
+.PageIndicator {
+  width: fit-content;
+  height: 18px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-highlight-weak);
+  color: var(--color-fg-neutral-faint);
+
+  // Flex 컴포넌트가 inline-flex를 지원하면 제거 가능
+  &:global(.Flex) {
+    display: inline-flex;
+  }
+}
