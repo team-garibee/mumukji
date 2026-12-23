@@ -1,8 +1,11 @@
 .DropdownItem {
   box-sizing: border-box;
   height: 56px;
-  border-bottom: var(--border-width-regular) solid
-    var(--color-stroke-neutral-weak);
+
+  &:not(:last-child) {
+    border-bottom: var(--border-width-regular) solid
+      var(--color-stroke-neutral-weak);
+  }
 }
 
 .DropdownItemButton {
