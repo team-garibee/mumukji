@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Box } from '@/components/primitive/box/Box';
 import './ButtonBase.scss';
 
 export type ButtonIconPosition = 'left' | 'right';
@@ -23,15 +24,17 @@ export const ButtonContent = ({
   return (
     <>
       {hasIcon && iconPosition === 'left' && (
-        <span className='ButtonContentIcon' aria-hidden='true'>
+        <Box as='span' className='ButtonContentIcon' aria-hidden='true'>
           {icon}
-        </span>
+        </Box>
       )}
-      <span className='ButtonContentLabel'>{children}</span>
+      <Box as='span' className='ButtonContentLabel'>
+        {children}
+      </Box>
       {hasIcon && iconPosition === 'right' && (
-        <span className='ButtonContentIcon' aria-hidden='true'>
+        <Box as='span' className='ButtonContentIcon' aria-hidden='true'>
           {icon}
-        </span>
+        </Box>
       )}
     </>
   );

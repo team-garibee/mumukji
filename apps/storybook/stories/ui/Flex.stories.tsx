@@ -31,6 +31,10 @@ const meta: Meta<typeof Flex> = {
       control: 'inline-radio',
       options: ['div', 'span', 'main', 'header', 'footer', 'aside', 'nav'],
     },
+    direction: {
+      control: 'inline-radio',
+      options: ['row', 'column', 'row-reverse', 'column-reverse'],
+    },
     justify: {
       control: 'inline-radio',
       options: [
@@ -75,6 +79,13 @@ type Story = StoryObj<typeof Flex>;
 
 export const Default: Story = {
   args: {
+    children: <DemoItems />,
+  },
+};
+
+export const Column: Story = {
+  args: {
+    direction: 'column',
     children: <DemoItems />,
   },
 };
