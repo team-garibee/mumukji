@@ -5,6 +5,8 @@ import {
   type ReactNode,
 } from 'react';
 import styles from './Switch.module.scss';
+import { Box } from '@/components/primitive/box/Box';
+import { Typography } from '@/components/primitive/typography/Typography';
 
 export type SwitchTone = 'interactive' | 'neutral';
 
@@ -41,13 +43,13 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
         {...props}
       />
       {children && (
-        <span className={clsx('typo-label-sm', styles.SwitchLabel)}>
+        <Typography variant='label-sm' className={styles.SwitchLabel}>
           {children}
-        </span>
+        </Typography>
       )}
-      <span className={styles.SwitchTrack} aria-hidden='true'>
-        <span className={styles.SwitchThumb} />
-      </span>
+      <Box as='span' className={styles.SwitchTrack} aria-hidden='true'>
+        <Box as='span' className={styles.SwitchThumb} />
+      </Box>
     </label>
   ),
 );
