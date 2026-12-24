@@ -1,7 +1,10 @@
 import clsx from 'clsx';
 import { forwardRef, type ReactNode } from 'react';
-import { ButtonBase, type ButtonBaseProps } from '../base/ButtonBase';
-import styles from './CategoryButton.module.scss';
+import {
+  ButtonBase,
+  type ButtonBaseProps,
+} from '@/components/buttons/base/ButtonBase';
+import styles from '@/components/buttons/category-button/CategoryButton.module.scss';
 import { Box } from '@/components/primitive/box/Box';
 import { Typography } from '@/components/primitive/typography/Typography';
 

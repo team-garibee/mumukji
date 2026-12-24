@@ -4,7 +4,7 @@ import {
   type ComponentPropsWithoutRef,
   type ReactNode,
 } from 'react';
-import styles from './Switch.module.scss';
+import styles from '@/components/controls/switch/Switch.module.scss';
 import { Box } from '@/components/primitive/box/Box';
 import { Typography } from '@/components/primitive/typography/Typography';
 
