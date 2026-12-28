@@ -13,6 +13,14 @@ const meta = {
   component: BottomSheet,
   parameters: { layout: 'fullscreen' },
   argTypes: {
+    showHandle: {
+      control: 'boolean',
+      description: '상단 드래그 핸들을 표시합니다.',
+    },
+    footer: {
+      control: 'boolean',
+      description: '하단에 확인 버튼을 표시합니다.',
+    },
     children: {
       control: false,
       description:
@@ -22,9 +30,10 @@ const meta = {
   args: {
     title: '카테고리',
     showHandle: true,
+    footer: true,
     onClose: () => {},
   },
-  render: function BottomSheetExample(args, { viewMode }) {
+  render: function BottomSheetExample({ footer, ...args }, { viewMode }) {
     const [isOpen, setIsOpen] = useState(false);
     const isDocs = viewMode === 'docs';
     const close = () => {
@@ -51,9 +60,13 @@ const meta = {
               onClose={close}
               style={isDocs ? { maxBlockSize: '90cqh' } : undefined}
               footer={
-                <ActionButton size='md' onClick={close}>
-                  확인
-                </ActionButton>
+                footer === true ? (
+                  <ActionButton size='md' onClick={close}>
+                    확인
+                  </ActionButton>
+                ) : (
+                  footer
+                )
               }
             />
           </>
@@ -79,6 +92,14 @@ export const Default: Story = {
   },
 };
 
+export const WithoutHandle: Story = {
+  args: { ...Default.args, showHandle: false },
+};
+
+export const WithoutFooter: Story = {
+  args: { ...Default.args, footer: false },
+};
+
 export const ScrollableContent: Story = {
   parameters: {
     docs: {
@@ -91,12 +112,14 @@ export const ScrollableContent: Story = {
   args: {
     title: '스크롤되는 본문',
     children: (
-      <Box
-        style={{
-          height: 'max(960px, 120dvh)',
-          backgroundColor: 'var(--color-bg-brand-solid)',
-        }}
-      />
+      <Box px='xs'>
+        <Box
+          style={{
+            height: 'max(960px, 120dvh)',
+            backgroundColor: 'var(--color-bg-brand-solid)',
+          }}
+        />
+      </Box>
     ),
   },
 };
