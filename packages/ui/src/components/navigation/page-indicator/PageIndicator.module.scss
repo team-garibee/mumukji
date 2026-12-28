@@ -1,5 +1,6 @@
 .PageIndicator {
   width: fit-content;
+  min-width: 40px;
   height: 18px;
   border-radius: var(--radius-full);
   background-color: var(--color-bg-highlight-weak);
