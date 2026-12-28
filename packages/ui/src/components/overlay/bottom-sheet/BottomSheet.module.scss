@@ -1,4 +1,11 @@
+@use '@/styles/overlay';
 @use '@/styles/scrollbar';
+
+.BottomSheetDialog {
+  @include overlay.modal-dialog;
+
+  padding: 0;
+}
 
 .BottomSheet {
   display: flex;

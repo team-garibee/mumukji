@@ -2,8 +2,8 @@ import {
   ActionButton,
   BottomSheet,
   Box,
-  Dimmed,
-  Typography,
+  DropdownItem,
+  List,
 } from '@mumukji/ui';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
@@ -13,6 +13,11 @@ const meta = {
   component: BottomSheet,
   parameters: { layout: 'fullscreen' },
   argTypes: {
+    open: { control: false },
+    closeOnDimmedClick: {
+      control: 'boolean',
+      description: '배경을 클릭하면 바텀 시트를 닫습니다.',
+    },
     showHandle: {
       control: 'boolean',
       description: '상단 드래그 핸들을 표시합니다.',
@@ -30,47 +35,36 @@ const meta = {
   args: {
     title: '카테고리',
     showHandle: true,
+    closeOnDimmedClick: true,
     footer: true,
     onClose: () => {},
   },
-  render: function BottomSheetExample({ footer, ...args }, { viewMode }) {
+  render: function BottomSheetExample({ footer, ...args }) {
     const [isOpen, setIsOpen] = useState(false);
-    const isDocs = viewMode === 'docs';
     const close = () => {
       setIsOpen(false);
       args.onClose();
     };
 
     return (
-      <Box
-        p='xl'
-        style={
-          isDocs
-            ? { height: 720, containerType: 'size', transform: 'translateZ(0)' }
-            : undefined
-        }>
+      <Box p='xl'>
         <ActionButton onClick={() => setIsOpen(true)}>
           바텀 시트 열기
         </ActionButton>
-        {isOpen && (
-          <>
-            <Dimmed onClick={close} />
-            <BottomSheet
-              {...args}
-              onClose={close}
-              style={isDocs ? { maxBlockSize: '90cqh' } : undefined}
-              footer={
-                footer === true ? (
-                  <ActionButton size='md' onClick={close}>
-                    확인
-                  </ActionButton>
-                ) : (
-                  footer
-                )
-              }
-            />
-          </>
-        )}
+        <BottomSheet
+          {...args}
+          open={isOpen}
+          onClose={close}
+          footer={
+            footer === true ? (
+              <ActionButton size='md' onClick={close}>
+                확인
+              </ActionButton>
+            ) : (
+              footer
+            )
+          }
+        />
       </Box>
     );
   },
@@ -82,13 +76,26 @@ type Story = StoryObj<typeof meta>;
 
 const categories = ['한식', '중식', '일식'];
 
+function CategoryList() {
+  const [selected, setSelected] = useState<string>();
+
+  return (
+    <List aria-label='카테고리'>
+      {categories.map((category) => (
+        <DropdownItem
+          key={category}
+          selected={selected === category}
+          onClick={() => setSelected(category)}>
+          {category}
+        </DropdownItem>
+      ))}
+    </List>
+  );
+}
+
 export const Default: Story = {
   args: {
-    children: categories.map((category) => (
-      <Box key={category} py='md'>
-        <Typography>{category}</Typography>
-      </Box>
-    )),
+    children: <CategoryList />,
   },
 };
 

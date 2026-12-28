@@ -15,12 +15,18 @@ import { IconButton } from '../../buttons/icon-button/IconButton';
 import { Box } from '../../primitive/box/Box';
 import { Flex } from '../../primitive/flex/Flex';
 import { Typography } from '../../primitive/typography/Typography';
+import { Dimmed } from '../dimmed/Dimmed';
+import { useModalOverlay } from '../hooks/useModalOverlay';
 import styles from './BottomSheet.module.scss';
 
 export type BottomSheetProps = Omit<
   ComponentPropsWithoutRef<'div'>,
   'title' | 'onClose' | 'dangerouslySetInnerHTML'
 > & {
+  /** 조건부 렌더링으로 사용하는 경우 생략 가능 */
+  open?: boolean;
+  /** 배경 클릭으로 닫을지 여부 */
+  closeOnDimmedClick?: boolean;
   title: string;
   onClose: () => void;
   /** 상단 핸들의 표시 여부 */
@@ -43,8 +49,43 @@ interface HandleDrag {
 
 /** 화면 하단에 표시되는 바텀 시트 패널입니다. */
 export const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
+  ({ open = true, onClose, closeOnDimmedClick = true, ...props }, ref) => {
+    const titleId = useId();
+    const modal = useModalOverlay({ open, onClose });
+
+    return (
+      <dialog
+        {...modal}
+        className={styles.BottomSheetDialog}
+        aria-modal='true'
+        aria-labelledby={titleId}>
+        <Dimmed onClick={closeOnDimmedClick ? onClose : undefined} />
+        {open && (
+          <BottomSheetPanel
+            {...props}
+            ref={ref}
+            titleId={titleId}
+            onClose={onClose}
+          />
+        )}
+      </dialog>
+    );
+  },
+);
+
+BottomSheet.displayName = 'BottomSheet';
+
+type BottomSheetPanelProps = Omit<
+  BottomSheetProps,
+  'open' | 'closeOnDimmedClick'
+> & {
+  titleId: string;
+};
+
+const BottomSheetPanel = forwardRef<HTMLDivElement, BottomSheetPanelProps>(
   (
     {
+      titleId,
       title,
       onClose,
       showHandle = true,
@@ -56,7 +97,6 @@ export const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
     },
     ref,
   ) => {
-    const titleId = useId();
     const bodyRef = useRef<HTMLElement>(null);
     const dragRef = useRef<HandleDrag | null>(null);
     const didDrag = useRef(false);
@@ -139,8 +179,6 @@ export const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
         {...props}
         ref={ref}
         style={{ ...style, blockSize: height ?? style?.blockSize }}
-        role='dialog'
-        aria-labelledby={titleId}
         className={clsx(styles.BottomSheet, className)}>
         {showHandle && (
           <button
@@ -193,4 +231,4 @@ export const BottomSheet = forwardRef<HTMLDivElement, BottomSheetProps>(
   },
 );
 
-BottomSheet.displayName = 'BottomSheet';
+BottomSheetPanel.displayName = 'BottomSheetPanel';
