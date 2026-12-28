@@ -1,3 +1,5 @@
+@use '@/styles/scrollbar';
+
 .BottomSheet {
   display: flex;
   position: fixed;
@@ -47,17 +49,12 @@
   }
 
   &Content {
+    @include scrollbar.scrollbar-vertical;
+
     flex: 1 1 auto;
     min-block-size: 0;
     overflow-y: auto;
     overscroll-behavior-y: contain;
-    scrollbar-width: thin;
-    scrollbar-color: transparent transparent;
-
-    &:hover,
-    &:focus-within {
-      scrollbar-color: var(--color-stroke-neutral-weak) transparent;
-    }
   }
 
   &Body {
