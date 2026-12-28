@@ -1,20 +1,11 @@
-export const SPACING_OPTIONS = [
-  'null',
-  '2xs',
-  'xs',
-  'sm',
-  'md',
-  'lg',
-  'xl',
-  '2xl',
-] as const;
+import { SPACING_TOKENS } from '@mumukji/ui';
 
 export const spacingControl = {
   control: 'select',
-  options: SPACING_OPTIONS,
+  options: SPACING_TOKENS,
   table: {
     type: {
-      summary: SPACING_OPTIONS.map((value) => `'${value}'`).join(' | '),
+      summary: SPACING_TOKENS.map((value) => `'${value}'`).join(' | '),
     },
   },
 } as const;
