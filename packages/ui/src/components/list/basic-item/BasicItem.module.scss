@@ -1,0 +1,19 @@
+.BasicItem {
+  border-bottom: var(--border-width-regular) solid
+    var(--color-stroke-neutral-weak);
+
+  &:last-child {
+    border-bottom-color: transparent;
+  }
+
+  .Avatar {
+    flex-shrink: 0;
+  }
+
+  .Content {
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
