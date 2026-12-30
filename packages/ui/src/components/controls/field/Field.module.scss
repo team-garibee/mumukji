@@ -1,0 +1,43 @@
+.Field {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  width: 100%;
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-m);
+  background-color: var(--color-bg-layer-container);
+
+  &-disabled {
+    background-color: var(--color-bg-disabled);
+  }
+}
+
+.FieldChip {
+  align-self: flex-start;
+}
+
+.FieldFooter {
+  display: flex;
+  align-items: flex-start;
+  margin-top: var(--spacing-xs);
+  gap: var(--spacing-xs);
+}
+
+.FieldErrorMessage {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding-left: var(--spacing-xs);
+}
+
+.FieldActions {
+  display: flex;
+  flex: 0 0 auto;
+  margin-left: auto;
+  gap: var(--spacing-xs);
+}
+
+// 카드 전체가 비활성일 때는 피그마처럼 버튼 테두리를 숨긴다.
+.FieldCancelButton:disabled {
+  border-color: transparent;
+}
