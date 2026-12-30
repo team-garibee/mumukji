@@ -97,6 +97,11 @@ export { Checkbox } from '@/components/controls/checkbox/Checkbox';
 export type { ChipProps } from '@/components/controls/chip/Chip';
 export { Chip } from '@/components/controls/chip/Chip';
 export type {
+  FieldProps,
+  FieldVariant,
+} from '@/components/controls/field/Field';
+export { Field } from '@/components/controls/field/Field';
+export type {
   InputProps,
   InputVariant,
 } from '@/components/controls/input/Input';
