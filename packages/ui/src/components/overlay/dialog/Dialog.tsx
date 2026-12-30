@@ -9,13 +9,12 @@ import {
   useId,
   useImperativeHandle,
   useMemo,
-  useRef,
   useState,
   type ComponentPropsWithoutRef,
-  type SyntheticEvent,
 } from 'react';
 import styles from '@/components/overlay/dialog/Dialog.module.scss';
 import { Dimmed } from '@/components/overlay/dimmed/Dimmed';
+import { useModalOverlay } from '@/components/overlay/hooks/useModalOverlay';
 import { Box } from '@/components/primitive/box/Box';
 import { Flex } from '@/components/primitive/flex/Flex';
 import { Typography } from '@/components/primitive/typography/Typography';
@@ -84,6 +83,7 @@ const DialogRoot = forwardRef<HTMLDialogElement, DialogProps>(
       open,
       onClose,
       onCancel,
+      onKeyDown,
       className,
       children,
       'aria-label': ariaLabel,
@@ -93,7 +93,7 @@ const DialogRoot = forwardRef<HTMLDialogElement, DialogProps>(
     },
     ref,
   ) => {
-    const dialogRef = useRef<HTMLDialogElement>(null);
+    const modal = useModalOverlay({ open, onClose, onCancel, onKeyDown });
 
     const titleId = useId();
     const descriptionId = useId();
@@ -106,58 +106,13 @@ const DialogRoot = forwardRef<HTMLDialogElement, DialogProps>(
       [titleId, descriptionId],
     );
 
-    // <dialog>에는 내부 ref가 붙어 있으므로, 외부 ref도 같은 요소를 가리키도록 전달 (외부의 별도 ref를 넘길 때를 대비)
-    useImperativeHandle(ref, () => dialogRef.current as HTMLDialogElement);
-
-    useEffect(() => {
-      const dialog = dialogRef.current;
-      if (!dialog) {
-        return;
-      }
-
-      if (open && !dialog.open) {
-        dialog.showModal();
-      }
-      if (!open && dialog.open) {
-        dialog.close();
-      }
-    }, [open]);
-
-    // showModal()은 페이지 스크롤을 막지 않아 열려 있는 동안 직접 잠금
-    // 열린 채로 언마운트될 때도 cleanup에서 복구됨
-    useEffect(() => {
-      if (!open) {
-        return;
-      }
-
-      const { overflow } = document.body.style;
-      document.body.style.overflow = 'hidden';
-
-      return () => {
-        document.body.style.overflow = overflow;
-      };
-    }, [open]);
-
-    // ESC로 브라우저가 직접 닫으면 open 값과 어긋나므로 막고 onClose로 위임
-    const handleCancel = (event: SyntheticEvent<HTMLDialogElement>) => {
-      onCancel?.(event);
-      event.preventDefault();
-      onClose();
-    };
-
-    // form method="dialog" 등 다른 경로로 닫혔는데 open이 아직 true면 동기화
-    const handleNativeClose = () => {
-      if (open) {
-        onClose();
-      }
-    };
+    useImperativeHandle(ref, () => modal.ref.current as HTMLDialogElement);
 
     return (
       <DialogContext.Provider value={contextValue}>
         <dialog
-          ref={dialogRef}
-          onCancel={handleCancel}
-          onClose={handleNativeClose}
+          {...modal}
+          aria-modal='true'
           className={clsx(styles.Dialog, className)}
           aria-label={ariaLabel}
           // aria-labelledby가 aria-label보다 우선하므로, aria-label을 넘기면 Title 연결은 붙이지 않음

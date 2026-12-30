@@ -1,0 +1,16 @@
+@mixin modal-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  border: none;
+  background: none;
+  color: inherit;
+
+  &::backdrop {
+    background: transparent;
+  }
+}

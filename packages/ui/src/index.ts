@@ -92,6 +92,8 @@ export type {
 export { ReactionButton } from '@/components/buttons/reaction-button/ReactionButton';
 
 // controls
+export type { DropdownItemProps } from '@/components/controls/dropdown-item/DropdownItem';
+export { DropdownItem } from '@/components/controls/dropdown-item/DropdownItem';
 export type { CheckboxProps } from '@/components/controls/checkbox/Checkbox';
 export { Checkbox } from '@/components/controls/checkbox/Checkbox';
 export type { ChipProps } from '@/components/controls/chip/Chip';
@@ -111,6 +113,8 @@ export type { PageIndicatorProps } from '@/components/navigation/page-indicator/
 export { PageIndicator } from '@/components/navigation/page-indicator/PageIndicator';
 
 // overlay
+export type { BottomSheetProps } from '@/components/overlay/bottom-sheet/BottomSheet';
+export { BottomSheet } from '@/components/overlay/bottom-sheet/BottomSheet';
 export type {
   DialogBodyProps,
   DialogDescriptionProps,
