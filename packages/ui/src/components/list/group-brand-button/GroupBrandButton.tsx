@@ -32,7 +32,7 @@ export const GroupBrandButton = forwardRef<
     ref={ref}
     type='button'
     className={clsx(styles.GroupBrandButton, className)}>
-    <Flex as='span' gap='2xs' className={styles.Content}>
+    <Flex as='span' direction='column' gap='2xs' className={styles.Content}>
       <Typography
         variant='label-lg-strong'
         color='fg-brand-contrast'

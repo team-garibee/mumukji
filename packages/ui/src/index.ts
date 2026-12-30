@@ -27,6 +27,7 @@ export type { BoxAs, BoxProps } from '@/components/primitive/box/Box';
 export { Box } from '@/components/primitive/box/Box';
 export type {
   FlexAlign,
+  FlexDirection,
   FlexJustify,
   FlexProps,
   FlexWrap,

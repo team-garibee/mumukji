@@ -31,10 +31,8 @@ $dialog-max-width: 448px;
 }
 
 .DialogPanel {
-  display: flex;
   position: relative;
   z-index: var(--z-index-dialog);
-  flex-direction: column;
   width: 100%;
   min-width: min(#{$dialog-min-width}, 100%);
   max-width: $dialog-max-width;
@@ -42,14 +40,10 @@ $dialog-max-width: 448px;
   border-radius: var(--radius-m);
   background-color: var(--color-bg-layer-container);
   box-shadow: var(--shadow-s4);
-  gap: var(--spacing-xl);
 }
 
 .DialogHeader {
-  display: flex;
-  flex-direction: column;
   flex-shrink: 0;
-  gap: var(--spacing-md);
 }
 
 // Body 내용이 길어 카드가 화면보다 커지면, Header,Footer는 그대로 두고 Body 안에서만 스크롤

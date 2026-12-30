@@ -166,9 +166,13 @@ const DialogRoot = forwardRef<HTMLDialogElement, DialogProps>(
           {...props}>
           {/* showModal()로 연 dialog는 top layer에 올라가므로, Dimmed는 dialog 안에 두어야 dialog 바로 뒤에 깔림 */}
           <Dimmed onClick={onClose} />
-          <Box p='xl' className={styles.DialogPanel}>
+          <Flex
+            direction='column'
+            gap='xl'
+            p='xl'
+            className={styles.DialogPanel}>
             {children}
-          </Box>
+          </Flex>
         </dialog>
       </DialogContext.Provider>
     );
@@ -182,9 +186,10 @@ DialogRoot.displayName = 'Dialog';
  */
 export const DialogHeader = forwardRef<HTMLDivElement, DialogHeaderProps>(
   ({ className, ...props }, ref) => (
-    // TODO: Flex에 direction prop이 추가되면(#172) Flex direction='column'으로 교체
-    <Box
+    <Flex
       ref={ref}
+      direction='column'
+      gap='md'
       className={clsx(styles.DialogHeader, className)}
       {...props}
     />

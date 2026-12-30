@@ -1,6 +1,21 @@
 .Flex {
   display: flex;
+}
+
+.FlexDirection-row {
   flex-direction: row;
+}
+
+.FlexDirection-column {
+  flex-direction: column;
+}
+
+.FlexDirection-row-reverse {
+  flex-direction: row-reverse;
+}
+
+.FlexDirection-column-reverse {
+  flex-direction: column-reverse;
 }
 
 .FlexJustify-flex-start {

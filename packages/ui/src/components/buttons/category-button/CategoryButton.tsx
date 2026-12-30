@@ -1,7 +1,12 @@
 import clsx from 'clsx';
 import { forwardRef, type ReactNode } from 'react';
-import { ButtonBase, type ButtonBaseProps } from '../base/ButtonBase';
-import styles from './CategoryButton.module.scss';
+import {
+  ButtonBase,
+  type ButtonBaseProps,
+} from '@/components/buttons/base/ButtonBase';
+import styles from '@/components/buttons/category-button/CategoryButton.module.scss';
+import { Box } from '@/components/primitive/box/Box';
+import { Typography } from '@/components/primitive/typography/Typography';
 
 interface CategoryButtonOwnProps {
   icon: ReactNode;
@@ -41,18 +46,20 @@ export const CategoryButton = forwardRef<
       )}
       onClick={onClick}
       {...props}>
-      <span className={styles.CategoryButtonIcon} aria-hidden='true'>
+      <Box as='span' className={styles.CategoryButtonIcon} aria-hidden='true'>
         {icon}
-      </span>
-      <span
-        className={clsx(styles.CategoryButtonLabel, 'typo-label-lg-strong')}>
+      </Box>
+      <Typography
+        variant='label-lg-strong'
+        className={styles.CategoryButtonLabel}>
         {label}
-      </span>
+      </Typography>
       {description && (
-        <span
-          className={clsx(styles.CategoryButtonDescription, 'typo-caption-md')}>
+        <Typography
+          variant='caption-md'
+          className={styles.CategoryButtonDescription}>
           {description}
-        </span>
+        </Typography>
       )}
     </ButtonBase>
   ),
