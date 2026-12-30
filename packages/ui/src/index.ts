@@ -105,6 +105,8 @@ export { Switch } from '@/components/controls/switch/Switch';
 // list
 export type { GroupBrandButtonProps } from '@/components/list/group-brand-button/GroupBrandButton';
 export { GroupBrandButton } from '@/components/list/group-brand-button/GroupBrandButton';
+export type { SectionHeaderProps } from '@/components/list/section-header/SectionHeader';
+export { SectionHeader } from '@/components/list/section-header/SectionHeader';
 
 // navigation
 export type { PageIndicatorProps } from '@/components/navigation/page-indicator/PageIndicator';
