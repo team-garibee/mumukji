@@ -1,0 +1,35 @@
+@use '@/styles/text';
+
+.GroupDefault {
+  width: 100%;
+  height: 68px;
+  border: var(--border-width-regular) solid var(--color-stroke-neutral-weak);
+  border-radius: var(--radius-l);
+  background-color: var(--color-bg-layer-container);
+  color: var(--color-fg-neutral-subtle);
+
+  &.View {
+    &:hover,
+    &:active {
+      background-image: linear-gradient(
+        var(--color-bg-transparent-pressed),
+        var(--color-bg-transparent-pressed)
+      );
+    }
+  }
+
+  .Star {
+    color: var(--color-fg-brand);
+  }
+
+  .Content {
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    text-align: left;
+  }
+
+  .TruncatedText {
+    @include text.truncate-single-line;
+  }
+}
