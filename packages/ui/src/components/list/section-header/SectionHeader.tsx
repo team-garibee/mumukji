@@ -27,14 +27,14 @@ export const SectionHeader = forwardRef<HTMLHeadingElement, SectionHeaderProps>(
       {...props}
       ref={ref}
       as={as}
-      variant='label-lg'
+      variant='heading-xs'
       color='fg-neutral'
       className={clsx(styles.SectionHeader, className)}>
       {label}
       {currentCount !== undefined && totalCount !== undefined && (
         <Typography variant='label-lg' color='fg-neutral-subtle'>
           <Typography variant='label-lg' color='fg-interactive'>
-            {currentCount}
+            {Math.min(currentCount, totalCount)}
           </Typography>
           /{totalCount}
         </Typography>
