@@ -103,6 +103,8 @@ export type {
 export { Switch } from '@/components/controls/switch/Switch';
 
 // list
+export type { BasicItemProps } from '@/components/list/basic-item/BasicItem';
+export { BasicItem } from '@/components/list/basic-item/BasicItem';
 export type { GroupBrandButtonProps } from '@/components/list/group-brand-button/GroupBrandButton';
 export { GroupBrandButton } from '@/components/list/group-brand-button/GroupBrandButton';
 
