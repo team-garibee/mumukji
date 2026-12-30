@@ -247,7 +247,7 @@
       "type": "number"
     },
     "m": {
-      "value": "{radius.16}",
+      "value": "{spacing.16}",
       "type": "number"
     },
     "l": {
