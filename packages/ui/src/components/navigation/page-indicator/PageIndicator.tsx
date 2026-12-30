@@ -27,7 +27,7 @@ export const PageIndicator = forwardRef<HTMLSpanElement, PageIndicatorProps>(
       ref={ref}
       className={clsx(styles.PageIndicator, className)}>
       <Typography variant='caption-sm' color='fg-highlight'>
-        {currentPage}
+        {Math.min(currentPage, totalPages)}
       </Typography>
       <Typography variant='caption-sm'>/</Typography>
       <Typography variant='caption-sm'>{totalPages}</Typography>
