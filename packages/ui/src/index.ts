@@ -97,6 +97,11 @@ export { Checkbox } from '@/components/controls/checkbox/Checkbox';
 export type { ChipProps } from '@/components/controls/chip/Chip';
 export { Chip } from '@/components/controls/chip/Chip';
 export type {
+  InputProps,
+  InputVariant,
+} from '@/components/controls/input/Input';
+export { Input } from '@/components/controls/input/Input';
+export type {
   SwitchProps,
   SwitchTone,
 } from '@/components/controls/switch/Switch';
