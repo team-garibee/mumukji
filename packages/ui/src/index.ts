@@ -106,6 +106,13 @@ export { Switch } from '@/components/controls/switch/Switch';
 export type { GroupBrandButtonProps } from '@/components/list/group-brand-button/GroupBrandButton';
 export { GroupBrandButton } from '@/components/list/group-brand-button/GroupBrandButton';
 
+// navigation
+export type {
+  TabBarItemProps,
+  TabBarProps,
+} from '@/components/navigation/tab-bar/TabBar';
+export { TabBar, TabBarItem } from '@/components/navigation/tab-bar/TabBar';
+
 // overlay
 export type {
   DialogBodyProps,

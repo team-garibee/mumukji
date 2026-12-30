@@ -1,0 +1,41 @@
+@use '@/styles/text';
+
+.TabBar {
+  width: 100%;
+
+  // 아이폰 홈 바와 겹치지 않도록 아래 안전 영역만큼 여백 추가 (안전 영역이 없는 기기에서는 0)
+  // 앱의 viewport 메타에 viewport-fit=cover가 있어야 값이 잡힘
+  padding-bottom: env(safe-area-inset-bottom);
+  border-radius: var(--radius-m) var(--radius-m) 0 0;
+  background-color: var(--color-bg-layer-container);
+  box-shadow: var(--shadow-s1);
+}
+
+.TabBarItem {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 72px;
+  padding: var(--spacing-xs) 0;
+  color: var(--color-fg-neutral-muted);
+  gap: var(--spacing-2xs);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.TabBarItemSelected {
+  color: var(--color-fg-brand);
+}
+
+.TabBarItemIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.TabBarItemLabel {
+  @include text.truncate-single-line;
+
+  max-width: 100%;
+}
